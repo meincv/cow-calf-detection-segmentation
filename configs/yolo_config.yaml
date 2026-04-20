@@ -1,0 +1,35 @@
+# ─────────────────────────────────────────────────────────────────────────────
+# YOLOv11 Dataset Configuration
+# Used by: src/detection/train_yolo.py
+# ─────────────────────────────────────────────────────────────────────────────
+
+# Root path of the dataset (relative to this config file, or absolute)
+path: ../../data
+
+# Sub-directories containing images for each split
+train: frames/train
+val:   frames/val
+test:  frames/test
+
+# ─── Classes ─────────────────────────────────────────────────────────────────
+nc: 1          # number of classes
+names:
+  0: cow
+
+# ─── Optional Metadata ───────────────────────────────────────────────────────
+# Camera views present in the dataset
+camera_views:
+  - top_view
+  - side_view
+
+# ─── Augmentation Hints (passed to train_yolo.py) ────────────────────────────
+# These are documented here for transparency; actual values are set in train_yolo.py
+augmentation:
+  hsv_h: 0.015       # hue shift
+  hsv_s: 0.7         # saturation shift
+  hsv_v: 0.4         # value shift
+  flipud: 0.0        # vertical flip (cows are gravity-bound)
+  fliplr: 0.5        # horizontal flip
+  mosaic: 1.0        # mosaic augmentation
+  mixup: 0.1         # mixup
+  copy_paste: 0.1    # copy-paste augmentation

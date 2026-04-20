@@ -1,0 +1,46 @@
+# ─────────────────────────────────────────────────────────────────────────────
+# SAM 2 Fine-Tuning Configuration
+# Used by: src/segmentation/train_sam2.py
+# ─────────────────────────────────────────────────────────────────────────────
+
+model:
+  # SAM 2 checkpoint to start from (downloaded automatically on first run)
+  # Options: sam2_hiera_tiny | sam2_hiera_small | sam2_hiera_base_plus | sam2_hiera_large
+  checkpoint: sam2_hiera_base_plus
+  # Path to the model config (from the sam2 package)
+  config: sam2_hiera_b+.yaml
+
+data:
+  # Root directory for segmentation data
+  root: data/annotations/segmentation
+  # COCO-format JSON annotation file (exported from CVAT)
+  train_json: train_coco.json
+  val_json:   val_coco.json
+  test_json:  test_coco.json
+  # Directory containing the actual images
+  images_dir: data/frames
+  # Input image size fed to SAM 2 (must be multiple of 64)
+  image_size: 1024
+
+training:
+  epochs: 50
+  batch_size: 4          # Reduce to 2 if GPU memory < 16 GB
+  learning_rate: 1.0e-4
+  weight_decay: 1.0e-4
+  # Freeze image encoder for the first N epochs (saves memory, speeds up early training)
+  freeze_image_encoder_epochs: 10
+  # Number of point prompts sampled per mask during training
+  num_points_per_mask: 5
+  # Gradient accumulation steps (effective batch = batch_size * accum_steps)
+  grad_accum_steps: 4
+  # Mixed precision (fp16) — set to false if NaN losses appear
+  mixed_precision: true
+
+output:
+  save_dir: results/segmentation
+  save_every_n_epochs: 10   # Save checkpoint every N epochs
+  log_dir: runs/sam2
+
+evaluation:
+  iou_threshold: 0.5        # IoU threshold for mask matching
+  score_threshold: 0.5      # Confidence threshold

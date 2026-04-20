@@ -1,0 +1,62 @@
+# ─── Python ──────────────────────────────────────────────────────────────────
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+dist/
+build/
+.eggs/
+*.egg
+*.whl
+.Python
+
+# ─── Virtual Environments ────────────────────────────────────────────────────
+venv/
+env/
+.venv/
+.env/
+
+# ─── Data (keep structure, ignore content) ───────────────────────────────────
+data/raw/videos/*.mp4
+data/raw/videos/*.avi
+data/raw/videos/*.mov
+data/frames/**/*.jpg
+data/frames/**/*.png
+# Keep annotation files (students must commit these)
+!data/annotations/**
+!data/splits/**
+
+# ─── Model Weights ───────────────────────────────────────────────────────────
+# Keep best.pt and final checkpoints; ignore intermediate ones
+results/detection/weights/epoch*.pt
+results/segmentation/checkpoint_epoch*.pth
+# Uncomment below to also ignore all weights (if hosting separately):
+# *.pt
+# *.pth
+
+# ─── Logs & Runs ─────────────────────────────────────────────────────────────
+runs/
+logs/
+*.log
+lightning_logs/
+wandb/
+mlruns/
+
+# ─── Jupyter Notebooks (outputs) ─────────────────────────────────────────────
+.ipynb_checkpoints/
+notebooks/*.ipynb
+!notebooks/01_explore_data.ipynb
+
+# ─── OS & IDE ─────────────────────────────────────────────────────────────────
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.swp
+*.swo
+
+# ─── Misc ─────────────────────────────────────────────────────────────────────
+*.tmp
+*.bak
+tmp/
+.cache/
